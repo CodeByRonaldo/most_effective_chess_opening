@@ -25,7 +25,7 @@ Each row represents a single game.
 
 ## Star Schema
 
-Recommended by Microsoft as the standard to smoothly interact and play with data.
+Recommended by Microsoft as the standard to approach data modelling for analytical reporting and Power BI.
 
 ```mermaid
 erDiagram
