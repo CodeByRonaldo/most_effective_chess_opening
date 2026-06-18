@@ -3,16 +3,18 @@
 // so I have to parse the number before the "+" as minutes and convert it to seconds, and then add the increment seconds to get the total time control in seconds.
 
 public class TimeControl {
-    private final String label;
-    private final int minSeconds;
-    private final int maxSeconds;
+    private final String type;
+    private final int baseSeconds;
+    private final int incrementSeconds;
 
-    
+    public enum TimeControlType {
+        ULTRABULLET, BULLET, BLITZ, RAPID, CLASSICAL
+    }
 
-    private TimeControl(String label, int minSeconds, int maxSeconds) {
-        this.label = label;
-        this.minSeconds = minSeconds;
-        this.maxSeconds = maxSeconds;
+    private TimeControl(String type, int baseSeconds, int incrementSeconds) {
+        this.type = type;
+        this.baseSeconds = baseSeconds;
+        this.incrementSeconds = incrementSeconds;
     }
 
     public static TimeControl parse(String timeControl) {
@@ -22,19 +24,40 @@ public class TimeControl {
         }
         int minutes = Integer.parseInt(parts[0].trim());
         int incrementSeconds = Integer.parseInt(parts[1].trim());
-        int totalSeconds = minutes * 60 + incrementSeconds;
-        return new TimeControl(timeControl, totalSeconds, totalSeconds);
+        int baseSeconds = minutes * 60;
+        return new TimeControl(getType(baseSeconds, incrementSeconds).name(), baseSeconds, incrementSeconds);
     }
 
-    public String getLabel() {
-        return label;
+    public static TimeControlType getType(int baseSeconds, int incrementSeconds) {
+        int estimatedGameDuration = baseSeconds + (incrementSeconds * 40); // this is according to lichess's definitiion of time control types. https://lichess.org/faq#time-controls
+        if (estimatedGameDuration <= 29) {
+            return TimeControlType.ULTRABULLET;
+        } else if (estimatedGameDuration <= 179) {
+            return TimeControlType.BULLET;
+        } else if (estimatedGameDuration <= 479) {
+            return TimeControlType.BLITZ;
+        } else if (estimatedGameDuration <= 1499) {
+            return TimeControlType.RAPID;
+        } else {
+            return TimeControlType.CLASSICAL;
+        }
     }
 
-    public int getMinSeconds() {
-        return minSeconds;
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof TimeControl tc)) return false;
+        return baseSeconds == tc.baseSeconds &&
+                incrementSeconds == tc.incrementSeconds;
     }
 
-    public int getMaxSeconds() {
-        return maxSeconds;
+    @Override
+    public int hashCode() {
+        return Objects.hash(baseSeconds, incrementSeconds);
+    }
+
+    public String toString() {
+        return String.format("%s: %d+%d", type, baseSeconds / 60, incrementSeconds);
+        // displays something like "Blitz: 3+2"
     }
 }

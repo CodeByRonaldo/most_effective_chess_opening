@@ -28,19 +28,17 @@ public class Opening {
         if (this == o) return true; // shortcut
         if (!(o instanceof Opening op)) return false;
         return Objects.equals(name, op.name) &&
-                Objects.equals(eco, op.eco) &&
-                ply == op.ply;
+                Objects.equals(eco, op.eco);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(name, eco, ply);
+        return Objects.hash(name, eco);
     }
 
     @Override
     public String toString() {
-        return String.format("%s: %s (%d ply)", eco, name, ply);
+        return String.format("%s: %s", eco, name);
     }
-    // Outputs something like: "D10: Slav Defense: Exchange Variation (5 ply)"
-
+    // Outputs something like: "D10: Slav Defense: Exchange Variation"
 }
