@@ -3,7 +3,7 @@ import java.awt.List;
 public class Game {
 
     public enum Winner { WHITE, BLACK, DRAW }
-    public enum VictoryStatus { CHECKMATE, RESIGNATION, TIMEOUT, STALEMATE, OTHER }
+    public enum VictoryStatus { OUTOFTIME, RESIGN, MATE, DRAW }
 
     private final String gameId;
     private final boolean rated;
@@ -35,6 +35,66 @@ public class Game {
         this.opening = opening;
     }
 
+    public averageRating() {
+        return (whiteRating + blackRating) / 2;
+    }
 
+    public EloBand getEloBand() {
+        return EloBand.getBand(averageRating());
+    }
 
+    // in the future I will limit the gap in elo rating but because the data I'm using right now has some games with a huge gap in elo rating
+    // which affects the usefulness of the resulting opening effectiveness stats.
+    // Once it's connected to lichess's API, I will be able to filter out games with a huge gap in elo rating, and then I can remove this method.
+    // 400 is my threshold for now.
+
+    public String getGameId() {
+        return gameId;
+    }
+
+    public boolean isRated() {
+        return rated;
+    }
+
+    public int getTurns() {
+        return turns;
+    }
+
+    public VictoryStatus getVictoryStatus() {
+        return victoryStatus;
+    }
+
+    public Winner getWinner() {
+        return winner;
+    }
+
+    public TimeControl getTimeControl() {
+        return timeControl;
+    }
+
+    public String getWhitePlayerId() {
+        return whitePlayerId;
+    }
+
+    public int getWhiteRating() {
+        return whiteRating;
+    }
+
+    public String getBlackPlayerId() {
+        return blackPlayerId;
+    }
+
+    public int getBlackRating() {
+        return blackRating;
+    }
+
+    public List<String> getMoves() {
+        return moves;
+    }
+
+    public Opening getOpening() {
+        return opening;
+    }
+
+    
 }
