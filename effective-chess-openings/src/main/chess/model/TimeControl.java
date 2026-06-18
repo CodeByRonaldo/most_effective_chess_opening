@@ -7,10 +7,23 @@ public class TimeControl {
     private final int minSeconds;
     private final int maxSeconds;
 
-    public TimeControl(String label, int minSeconds, int maxSeconds) {
+    
+
+    private TimeControl(String label, int minSeconds, int maxSeconds) {
         this.label = label;
         this.minSeconds = minSeconds;
         this.maxSeconds = maxSeconds;
+    }
+
+    public static TimeControl parse(String timeControl) {
+        String[] parts = timeControl.split("\\+");
+        if (parts.length != 2) {
+            throw new IllegalArgumentException("Invalid time control format (10+15): " + timeControl);
+        }
+        int minutes = Integer.parseInt(parts[0].trim());
+        int incrementSeconds = Integer.parseInt(parts[1].trim());
+        int totalSeconds = minutes * 60 + incrementSeconds;
+        return new TimeControl(timeControl, totalSeconds, totalSeconds);
     }
 
     public String getLabel() {
