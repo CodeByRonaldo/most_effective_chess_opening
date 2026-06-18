@@ -1,7 +1,9 @@
+import java.util.Objects;
+
 public class Opening {
     private final String name;
     private final String eco;
-    private final int ply;
+    private final int ply; // The number of half-moves (plies) in the opening.
 
     public Opening(String name, String eco, int ply) {
         this.name = name;
@@ -21,9 +23,24 @@ public class Opening {
         return ply;
     }
 
-    public String getVolume() {
-        return eco.substring(0, 1);
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true; // shortcut
+        if (!(o instanceof Opening op)) return false;
+        return Objects.equals(name, op.name) &&
+                Objects.equals(eco, op.eco) &&
+                ply == op.ply;
     }
 
-    
+    @Override
+    public int hashCode() {
+        return Objects.hash(name, eco, ply);
+    }
+
+    @Override
+    public String toString() {
+        return String.format("%s: %s (%d ply)", eco, name, ply);
+    }
+    // Outputs something like: "D10: Slav Defense: Exchange Variation (5 ply)"
+
 }
