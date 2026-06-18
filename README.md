@@ -114,7 +114,7 @@ flowchart LR
     Rows --> Fact
     Rows --> Dim
     Fact --> BI
-    Dim --> 
+    Dim --> BI
     
 
 
