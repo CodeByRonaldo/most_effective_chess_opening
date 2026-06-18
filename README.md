@@ -88,6 +88,8 @@ erDiagram
 
 Read left to right: data comes in --> Java ETL process --> relational database (thinking of using Postgres) --> Power BI (or more exciting to use JavaFX instead and learn how to utilize it)
 
+The models are immutable so that, once a game is loaded in from the csv file, its data reference can never change as it's passed through Game's list and analyzer.
+
 ```mermaid
 flowchart LR
 
@@ -123,3 +125,4 @@ flowchart LR
 #### Citation
 
 Mitchell J. (datasnaek). Chess Game Dataset (Lichess), Version 1 https://www.kaggle.com/datasets/datasnaek/chess, 2017. Kaggle
+Lichess. (n.d.). Frequently asked questions. Retrieved June 17, 2026, from https://lichess.org/faq#time-controls
