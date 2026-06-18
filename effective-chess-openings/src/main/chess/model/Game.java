@@ -35,7 +35,7 @@ public class Game {
         this.opening = opening;
     }
 
-    public averageRating() {
+    public int averageRating() {
         return (whiteRating + blackRating) / 2;
     }
 
@@ -95,6 +95,83 @@ public class Game {
     public Opening getOpening() {
         return opening;
     }
+}
 
-    
+public static final class Builder {
+    private String gameId;
+    private boolean rated;
+    private int turns;
+    private VictoryStatus victoryStatus;
+    private Winner winner;
+    private TimeControl timeControl;
+    private String whitePlayerId;
+    private int whiteRating;
+    private String blackPlayerId;
+    private int blackRating;
+    private List<String> moves;
+    private Opening opening;
+
+    public Builder setGameId(String gameId) {
+        this.gameId = gameId;
+        return this;
+    }
+
+    public Builder setRated(boolean rated) {
+        this.rated = rated;
+        return this;
+    }
+
+    public Builder setTurns(int turns) {
+        this.turns = turns;
+        return this;
+    }
+
+    public Builder setVictoryStatus(VictoryStatus victoryStatus) {
+        this.victoryStatus = victoryStatus;
+        return this;
+    }
+
+    public Builder setWinner(Winner winner) {
+        this.winner = winner;
+        return this;
+    }
+
+    public Builder setTimeControl(TimeControl timeControl) {
+        this.timeControl = timeControl;
+        return this;
+    }
+
+    public Builder setWhitePlayerId(String whitePlayerId) {
+        this.whitePlayerId = whitePlayerId;
+        return this;
+    }
+
+    public Builder setWhiteRating(int whiteRating) {
+        this.whiteRating = whiteRating;
+        return this;
+    }
+
+    public Builder setBlackPlayerId(String blackPlayerId) {
+        this.blackPlayerId = blackPlayerId;
+        return this;
+    }
+
+    public Builder setBlackRating(int blackRating) {
+        this.blackRating = blackRating;
+        return this;
+    }
+
+    public Builder setMoves(List<String> moves) {
+        this.moves = moves;
+        return this;
+    }
+
+    public Builder setOpening(Opening opening) {
+        this.opening = opening;
+        return this;
+    }
+
+    public Game build() {
+        return new Game(this);
+    }
 }
